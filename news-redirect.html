@@ -1,1 +1,22 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>뉴스 이동 중...</title>
+</head>
+<body>
+  <p>기사로 이동 중입니다...</p>
 
+  <script>
+    const params = new URLSearchParams(window.location.search);
+    const target = params.get("url") || "";
+
+    if (target.startsWith("http://") || target.startsWith("https://")) {
+      window.location.replace(target);
+    } else {
+      document.body.innerHTML = "<p>잘못된 링크입니다.</p>";
+    }
+  </script>
+</body>
+</html>
